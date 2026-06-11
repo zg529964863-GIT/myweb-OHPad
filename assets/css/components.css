@@ -1,0 +1,57 @@
+.glass-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  position: relative;
+}
+.glass-card::before {
+  content: ''; position: absolute; top: 0; left: 10%; right: 10%; height: 1px; z-index: 1; pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--border-strong), transparent);
+}
+
+/* 可交互的 glass-card：设备卡片、产品模型卡片、设备列表行 */
+.device-pick-card.glass-card,
+.model-card.glass-card,
+.device-card.glass-card,
+.device-list-row.glass-card {
+  cursor: pointer;
+  transition: border-color .3s ease, box-shadow .3s ease, transform .3s ease;
+}
+.device-pick-card.glass-card:hover,
+.model-card.glass-card:hover,
+.device-card.glass-card:hover,
+.device-list-row.glass-card:hover {
+  border-color: var(--primary);
+  box-shadow: var(--shadow-card), 0 0 28px color-mix(in srgb, var(--primary) 20%, transparent);
+}
+
+.touch-button {
+  min-height: var(--touch-main);
+  padding: 0 var(--gap-lg);
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, var(--primary), var(--primary-2));
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: .04em;
+  box-shadow: var(--shadow-glow);
+  transition: transform .2s ease, filter .2s ease, box-shadow .2s ease, opacity .2s ease;
+}
+.touch-button:hover { transform: translateY(-1px); box-shadow: 0 0 32px color-mix(in srgb, var(--primary) 40%, transparent); filter: brightness(1.08); }
+.touch-button:active { transform: scale(.975); filter: brightness(1.12); }
+.touch-button:disabled { cursor: not-allowed; opacity: .45; filter: grayscale(.25); transform: none; box-shadow: none; }
+.touch-button.secondary { min-height: var(--touch-secondary); background: var(--bg-card-strong); color: var(--text-primary); border: 1px solid var(--border-soft); box-shadow: none; }
+.touch-button.secondary:hover { border-color: var(--primary); box-shadow: 0 0 20px color-mix(in srgb, var(--primary) 15%, transparent); filter: none; transform: translateY(-1px); }
+.status-badge { display: inline-flex; align-items: center; gap: 8px; min-height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--bg-glass); color: var(--text-primary); }
+.status-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--success); box-shadow: 0 0 14px var(--success); }
+.tab-button { min-height: var(--touch-tab); padding: 0 var(--gap-lg); border-radius: var(--radius-md); background: transparent; color: var(--text-secondary); white-space: nowrap; cursor: pointer; transition: all .2s ease; }
+.tab-button:hover { color: var(--text-primary); background: color-mix(in srgb, var(--primary) 10%, transparent); }
+.tab-button.active { background: color-mix(in srgb, var(--primary) 20%, transparent); color: var(--text-primary); box-shadow: inset 0 1px 0 rgba(255,255,255,.12); }
+.modal-backdrop { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,.46); backdrop-filter: blur(10px); }
+.modal-dialog { width: min(560px, calc(100vw - 64px)); padding: var(--gap-xl); }
+.modal-dialog h3 { margin: 0 0 var(--gap-md); font-size: clamp(22px, 1.4vw, 34px); }
+.modal-dialog p { margin: 0 0 var(--gap-lg); color: var(--text-secondary); font-size: clamp(16px, 1vw, 24px); line-height: 1.7; }
+.modal-actions { display: flex; justify-content: flex-end; gap: var(--gap-md); }
+.modal-actions .touch-button { min-width: 150px; }

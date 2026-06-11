@@ -1,0 +1,32 @@
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; overflow: hidden; }
+html { font-family: var(--font-sans); color: var(--text-primary); background: var(--bg-page); -webkit-font-smoothing: antialiased; }
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 16% 6%, color-mix(in srgb, var(--primary) 22%, transparent), transparent 32%),
+    radial-gradient(circle at 84% 14%, color-mix(in srgb, var(--primary-2) 18%, transparent), transparent 34%),
+    linear-gradient(145deg, var(--bg-page), var(--bg-page-2));
+  transition: background var(--duration-theme), color var(--duration-theme);
+  touch-action: manipulation;
+}
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; border: 0; color: inherit; }
+input, select, textarea {
+  min-height: var(--touch-input);
+  padding: 0 var(--gap-md);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-soft);
+  color: var(--text-primary);
+  background: var(--bg-glass);
+  outline: none;
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+}
+input:focus, select:focus, textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 18%, transparent); }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--text-muted) 45%, transparent); border-radius: 999px; }
+.harmony-app { display: block; width: 100vw; height: 100vh; overflow: hidden; position: relative; }
+harmony-terminal-app, login-screen, app-shell, home-dashboard, device-access-wizard, device-debug-flow, pump-detail-view { display: block; height: 100%; }
+.screen { width: 100%; height: 100%; animation: screen-in var(--duration-normal) ease both; }

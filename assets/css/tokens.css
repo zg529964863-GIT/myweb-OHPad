@@ -1,0 +1,62 @@
+:root {
+  --app-scale: clamp(1, 100vw / 1920, 1.4);
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "HarmonyOS Sans SC", "Microsoft YaHei", Arial, sans-serif;
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+
+  --touch-main: clamp(44px, 2.4vw, 56px);
+  --touch-secondary: clamp(38px, 2vw, 48px);
+  --touch-tab: clamp(40px, 2vw, 50px);
+  --touch-input: clamp(40px, 2vw, 50px);
+  --gap-xs: clamp(4px, .3vw, 8px);
+  --gap-sm: clamp(8px, .5vw, 14px);
+  --gap-md: clamp(12px, .75vw, 20px);
+  --gap-lg: clamp(16px, 1vw, 28px);
+  --gap-xl: clamp(22px, 1.3vw, 36px);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --duration-fast: 160ms;
+  --duration-normal: 280ms;
+  --duration-theme: 420ms;
+}
+
+:root[data-theme="dark"] {
+  --bg-page: #050b14;
+  --bg-page-2: #071525;
+  --bg-card: rgba(18, 35, 58, .62);
+  --bg-card-strong: rgba(18, 35, 58, .84);
+  --bg-glass: rgba(18, 35, 58, .52);
+  --text-primary: #f4fbff;
+  --text-secondary: rgba(215, 232, 246, .74);
+  --text-muted: rgba(179, 202, 222, .52);
+  --border-soft: rgba(127, 214, 255, .18);
+  --border-strong: rgba(127, 214, 255, .34);
+  --primary: #27d8ff;
+  --primary-2: #3d7dff;
+  --success: #2ce6a8;
+  --warning: #ffbd4a;
+  --danger: #ff5f73;
+  --shadow-card: 0 16px 40px rgba(0, 0, 0, .34), inset 0 1px 0 rgba(255,255,255,.06);
+  --shadow-glow: 0 0 20px rgba(39, 216, 255, .28);
+}
+
+:root[data-theme="light"] {
+  --bg-page: #eaf6ff;
+  --bg-page-2: #f7fbff;
+  --bg-card: rgba(255, 255, 255, .46);
+  --bg-card-strong: rgba(255, 255, 255, .72);
+  --bg-glass: rgba(255, 255, 255, .42);
+  --text-primary: #0d2740;
+  --text-secondary: rgba(20, 56, 88, .72);
+  --text-muted: rgba(20, 56, 88, .50);
+  --border-soft: rgba(255, 255, 255, .64);
+  --border-strong: rgba(60, 143, 232, .32);
+  --primary: #1677ff;
+  --primary-2: #00bcd4;
+  --success: #0aaa78;
+  --warning: #d88700;
+  --danger: #e33d55;
+  --shadow-card: 0 16px 40px rgba(66, 132, 194, .18), inset 0 1px 0 rgba(255,255,255,.82);
+  --shadow-glow: 0 0 20px rgba(22, 119, 255, .20);
+}
